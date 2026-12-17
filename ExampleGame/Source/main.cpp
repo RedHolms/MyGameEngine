@@ -126,10 +126,10 @@ uint GameMain() {
   Log::Info("Starting up...");
 
   auto windowHostResult = WindowHost::Create(U"ExampleGameWindowHost"_s);
-  if (!windowHostResult.has_value())
+  if (!windowHostResult.IsSuccess())
     return 1;
 
-  std::shared_ptr<WindowHost> windowHost = std::move(windowHostResult).value();
+  std::shared_ptr<WindowHost> windowHost = windowHostResult.TakeResult();
 
   auto windowResult = windowHost->CreateWindow(U"ExampleGame Window"_s, 1280, 720);
   if (!windowResult.has_value())

@@ -167,7 +167,7 @@ std::shared_ptr<Win32Window> Win32WindowHost::ProcessWindowCreation(::HWND handl
   return ::DefWindowProcW(window, msg, wparam, lparam);
 }
 
-std::expected<std::shared_ptr<WindowHost>, String> WindowHost::Create(String const& uniqueName) {
+Failable<std::shared_ptr<WindowHost>> WindowHost::Create(String const& uniqueName) {
   auto classOwnerInstance = ::GetModuleHandleW(nullptr);
 
   // Make a name for the class
@@ -192,8 +192,7 @@ std::expected<std::shared_ptr<WindowHost>, String> WindowHost::Create(String con
   // Try to register window class
   auto atom = ::RegisterClassExW(&wndclassexw);
   if (atom == 0) {
-    // Registration failed. TODO: Return formatted win32 error info
-    return std::unexpected {U"Failed to create window class"_s};
+    return MAKE_WIN32_FUNCTION_FAILURE_ERROR("RegisterClassExW", "Failed to create window class");
   }
 
   // Create an instance of window host implementation

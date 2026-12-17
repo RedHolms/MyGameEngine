@@ -1,13 +1,14 @@
 #pragma once
 
 #include <MyGameEngine/GUI/Windows/Window.hpp>
+#include <MyGameEngine/Errors.hpp>
 #include <MyGameEngine/String.hpp>
 #include <expected>
 #include <memory>
 
 class WindowHost {
 public:
-  static std::expected<std::shared_ptr<WindowHost>, String> Create(String const& uniqueName);
+  static Failable<std::shared_ptr<WindowHost>> Create(String const& uniqueName);
 
 public:
   virtual ~WindowHost() = default;

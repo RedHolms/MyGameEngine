@@ -20,6 +20,7 @@ target_sources(MyGameEngine_Core PRIVATE
   "Private/Assert.cpp"
   "Private/Console.cpp"
   "Private/DataSource.cpp"
+  "Private/Errors.cpp"
   "Private/Logging.cpp"
   "Private/ThreadInfo.cpp"
 )
@@ -37,6 +38,7 @@ target_sources(MyGameEngine_Core PUBLIC
   "Public/MyGameEngine/Console.hpp"
   "Public/MyGameEngine/DataSource.hpp"
   "Public/MyGameEngine/EncodedString.hpp"
+  "Public/MyGameEngine/Errors.hpp"
   "Public/MyGameEngine/Guards.hpp"
   "Public/MyGameEngine/IntTypes.hpp"
   "Public/MyGameEngine/Logging.hpp"

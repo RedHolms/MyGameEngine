@@ -325,8 +325,26 @@ public:
   }
 
 public:
+  /**
+   * 
+   *
+   * @param encoding
+   * @return
+   */
   EncodedString Encode(Encoding encoding) const;
+
   static String Decode(Bytes const& bytes, Encoding encoding);
+
+  static constexpr String DirectFromASCII(std::string_view asciiString) {
+    String result;
+
+    result._WantAddChars(asciiString.length());
+    result.m_length = asciiString.length();
+    for (size_t i = 0; i < result.m_length; ++i)
+      result.m_buffer[i] = asciiString[i];
+
+    return result;
+  }
 
 private:
   constexpr index_t _TranslateSignedIndex(sindex_t signedIndex) const;
