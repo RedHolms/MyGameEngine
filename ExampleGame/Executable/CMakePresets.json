@@ -2,21 +2,6 @@
   "$schema": "https://cmake.org/cmake/help/latest/_downloads/3e2d73bff478d88a7de0de736ba5e361/schema.json",
   "version": 8,
   "include": [
-    "../build/cmake/generated-bases.json"
-  ],
-  "configurePresets": [
-    {
-      "name": "configuration-development",
-      "inherits": ["generated_base-development"]
-    }
-  ],
-  "buildPresets": [
-    {
-      "name": "development",
-      "displayName": "Development Build",
-      "description": "Preset for development build of the game executable",
-      "configurePreset": "configuration-development",
-      "inheritConfigureEnvironment": true
-    }
+    "../build/cmake/CMakeGeneratedPresets.json"
   ]
 }

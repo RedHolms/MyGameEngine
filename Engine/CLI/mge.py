@@ -291,18 +291,16 @@ def construct_windows_kits_environment(vcvarsall: Path, architecture: str = "x64
 def generate_cmake_presets_if_needed():
   # Check if our cmake presets file exists. If not - generate it.
 
-  presets_file_path = os.path.join(project_root, "build", "cmake", "generated-bases.json")
+  presets_file_path = os.path.join(project_root, "build", "cmake", "CMakeGeneratedPresets.json")
   if os.path.exists(presets_file_path):
     return
 
   print("\nGenerating CMake presets file (%s)..." % presets_file_path)
 
-  cmake_binary_dir = os.path.join(build_dir, "cmake", "binary-dirs", "development")
   compiler_path = select_compiler()
   ninja_path = select_ninja()
 
-  cmake_vars: dict[str, str] = {
-    "CMAKE_BUILD_TYPE": "Debug",
+  common_cmake_vars: dict[str, str] = {
     "CMAKE_C_COMPILER": compiler_path,
     "CMAKE_CXX_COMPILER": compiler_path,
     "CMAKE_MAKE_PROGRAM": ninja_path,
@@ -316,6 +314,24 @@ def generate_cmake_presets_if_needed():
     "PYTHON_EXECUTABLE": sys.executable
   }
 
+  development_build_profile_cmake_vars: dict[str, str] = {
+    "CMAKE_BUILD_TYPE": "Debug",
+    "GAME_BUILD_PROFILE": "development"
+  }
+  development_build_profile_cmake_binary_dir = os.path.join(build_dir, "cmake", "binary-dirs", "development")
+
+  staging_build_profile_cmake_vars: dict[str, str] = {
+    "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+    "GAME_BUILD_PROFILE": "staging"
+  }
+  staging_build_profile_cmake_binary_dir = os.path.join(build_dir, "cmake", "binary-dirs", "staging")
+
+  release_build_profile_cmake_vars: dict[str, str] = {
+    "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+    "GAME_BUILD_PROFILE": "release"
+  }
+  release_build_profile_cmake_binary_dir = os.path.join(build_dir, "cmake", "binary-dirs", "release")
+
   env_vars = construct_windows_kits_environment(find_vcvarsall())
 
   presets_json: dict[str, Any] = {}
@@ -324,11 +340,48 @@ def generate_cmake_presets_if_needed():
   presets_json["configurePresets"] = [
     {
       "hidden": True,
-      "name": "generated_base-development",
+      "name": "__MGEINTERNAL__common_base",
       "generator": "Ninja",
-      "binaryDir": cmake_binary_dir,
-      "cacheVariables": cmake_vars,
+      "cacheVariables": common_cmake_vars,
       "environment": env_vars
+    },
+    {
+      "name": "development",
+      "displayName": "DO NOT USE IN CLION",
+      "inherits": ["__MGEINTERNAL__common_base"],
+      "binaryDir": development_build_profile_cmake_binary_dir,
+      "cacheVariables": development_build_profile_cmake_vars
+    },
+    {
+      "name": "staging",
+      "displayName": "DO NOT USE IN CLION",
+      "inherits": ["__MGEINTERNAL__common_base"],
+      "binaryDir": staging_build_profile_cmake_binary_dir,
+      "cacheVariables": staging_build_profile_cmake_vars
+    },
+    {
+      "name": "release",
+      "displayName": "DO NOT USE IN CLION",
+      "inherits": ["__MGEINTERNAL__common_base"],
+      "binaryDir": release_build_profile_cmake_binary_dir,
+      "cacheVariables": release_build_profile_cmake_vars
+    }
+  ]
+  presets_json["buildPresets"] = [
+    {
+      "name": "development",
+      "displayName": "Development Build",
+      "configurePreset": "development"
+    },
+    {
+      "name": "staging",
+      "displayName": "Staging Build",
+      "configurePreset": "staging"
+    },
+    {
+      "name": "release",
+      "displayName": "Release Build",
+      "configurePreset": "release"
     }
   ]
 
