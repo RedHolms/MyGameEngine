@@ -1,0 +1,18 @@
+engine-version: 0.1.0.0
+
+# Working name of the project. Must match the regex: [a-zA-Z][a-zA-Z0-9_-]+
+internal-name: Example-MyGameEngine-Game
+
+# Primary display name of the game. Can be any string you like.
+display-name: Example Game
+
+# Version of the game in format: Major.Minor.Patch.Tweak
+version: 0.1.0.0
+
+# Company or a person developing the game.
+developer: RedHolms
+
+# CMake properties
+cmake:
+  # Name of the CMake target that is the game executable.
+  executable-target: ExampleGameExecutable

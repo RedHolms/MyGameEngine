@@ -1,16 +1,8 @@
-add_dependency_component(Engine)
-
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
-add_library(MyGameEngine_Graphics_OpenGL STATIC)
+add_library(MyGameEngine.Graphics.OpenGL STATIC EXCLUDE_FROM_ALL)
 
-add_library(MyGameEngine_Graphics_OpenGL_WholeArchive INTERFACE)
-target_link_libraries(MyGameEngine_Graphics_OpenGL_WholeArchive INTERFACE
-  $<LINK_LIBRARY:WHOLE_ARCHIVE,MyGameEngine_Graphics_OpenGL>)
-
-add_library(MyGameEngine::Graphics::OpenGL ALIAS MyGameEngine_Graphics_OpenGL_WholeArchive)
-
-target_sources(MyGameEngine_Graphics_OpenGL PRIVATE
+target_sources(MyGameEngine.Graphics.OpenGL PRIVATE
   "Private/Win32/WGLBootstrapper.cpp"
   "Private/Win32/WGLBootstrapper.hpp"
   "Private/Win32/Win32OpenGLFactory.cpp"
@@ -24,7 +16,7 @@ target_sources(MyGameEngine_Graphics_OpenGL PRIVATE
   "Private/Win32/Win32OpenGLRegistrar.cpp"
 )
 
-target_sources(MyGameEngine_Graphics_OpenGL PUBLIC
+target_sources(MyGameEngine.Graphics.OpenGL PUBLIC
   "Public/KHR/khrplatform.h"
   "Public/MyGameEngine/Graphics/OpenGL/WGL/WGL.hpp"
   "Public/MyGameEngine/Graphics/OpenGL/WGL/WGLCommandsProvider.hpp"
@@ -35,14 +27,14 @@ target_sources(MyGameEngine_Graphics_OpenGL PUBLIC
   "Public/MyGameEngine/Graphics/OpenGL/OpenGLContext.hpp"
 )
 
-target_include_directories(MyGameEngine_Graphics_OpenGL
+target_include_directories(MyGameEngine.Graphics.OpenGL
   PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}"
   PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Public"
 )
 
-target_compile_features(MyGameEngine_Graphics_OpenGL PUBLIC cxx_std_26)
+target_compile_features(MyGameEngine.Graphics.OpenGL PUBLIC cxx_std_26)
 
-target_link_libraries(MyGameEngine_Graphics_OpenGL PUBLIC
+target_link_libraries(MyGameEngine.Graphics.OpenGL PUBLIC
   MyGameEngine
 )
 
@@ -106,10 +98,10 @@ add_custom_command(
     "Generating WGL headers..."
 )
 
-add_custom_target(MyGameEngine_GenerateOpenGLHeaders DEPENDS ${GENERATED_OPENGL_HEADERS})
-add_custom_target(MyGameEngine_GenerateWGLHeaders DEPENDS ${GENERATED_WGL_HEADERS})
+add_custom_target(MyGameEngine.GenerateOpenGLHeaders DEPENDS ${GENERATED_OPENGL_HEADERS})
+add_custom_target(MyGameEngine.GenerateWGLHeaders DEPENDS ${GENERATED_WGL_HEADERS})
 
-add_dependencies(MyGameEngine_Graphics_OpenGL
-  MyGameEngine_GenerateOpenGLHeaders
-  MyGameEngine_GenerateWGLHeaders
+add_dependencies(MyGameEngine.Graphics.OpenGL
+  MyGameEngine.GenerateOpenGLHeaders
+  MyGameEngine.GenerateWGLHeaders
 )

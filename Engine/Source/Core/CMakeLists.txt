@@ -1,7 +1,6 @@
-add_library(MyGameEngine_Core STATIC)
-add_library(MyGameEngine::Core ALIAS MyGameEngine_Core)
+add_library(MyGameEngine.Core STATIC EXCLUDE_FROM_ALL)
 
-target_sources(MyGameEngine_Core PRIVATE
+target_sources(MyGameEngine.Core PRIVATE
   "Private/Serialization/Formats/PNG/PNGDecoder.cpp"
   "Private/Serialization/Formats/PNG/PNGParser.cpp"
   "Private/String/Encodings/ASCII.cpp"
@@ -25,7 +24,7 @@ target_sources(MyGameEngine_Core PRIVATE
   "Private/ThreadInfo.cpp"
 )
 
-target_sources(MyGameEngine_Core PUBLIC
+target_sources(MyGameEngine.Core PUBLIC
   "Public/MyGameEngine/FileSystem/File.hpp"
   "Public/MyGameEngine/FileSystem/Path.hpp"
   "Public/MyGameEngine/Logging/VerbosityColors.hpp"
@@ -49,11 +48,13 @@ target_sources(MyGameEngine_Core PUBLIC
   "Public/MyGameEngine/Win32Inc.hpp"
 )
 
-target_include_directories(MyGameEngine_Core
+target_include_directories(MyGameEngine.Core
   PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}"
   PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Public"
 )
 
-target_compile_features(MyGameEngine_Core PUBLIC cxx_std_26)
+target_compile_features(MyGameEngine.Core PUBLIC cxx_std_26)
 
-target_link_libraries(MyGameEngine_Core PUBLIC fmt::fmt)
+target_link_libraries(MyGameEngine.Core PUBLIC
+  fmt::fmt
+)

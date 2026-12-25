@@ -120,6 +120,7 @@ static void Render(OpenGLCommandsProvider* gl) {
   gl->glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, reinterpret_cast<void*>(0));
 }
 
+extern uint GameMain();
 uint GameMain() {
   Console::MakeSureConsolePresent();
 
